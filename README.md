@@ -39,6 +39,7 @@ FrankenGuard eliminates non-deterministic file edits by separating **reasoning**
 │  • .kiro/steering/aws-least-privilege.md (Rules 1–5 Guardrails)         │
 │  • .kiro/specs/iam-exorcism-engine/ (FR-01 to FR-05 Verification)       │
 │  • .kiro/settings/mcp.json (Cross-platform TCP 4444 + Docker fallback)  │
+│  • .kiro/hooks/on-tf-change.json (Auto-trigger IAM audit on .tf save)   │
 └───────────────────────────────────┬─────────────────────────────────────┘
                                     │ JSON-RPC over MCP
                                     ▼
@@ -103,6 +104,7 @@ Open the `frankenguard` directory in Kiro IDE or Kiro Crew. Kiro automatically l
 - [`.kiro/settings/mcp.json`](.kiro/settings/mcp.json) (`frankenguard-mcp` with `scan_iam_graph` and `apply_ast_patch`)
 - [`.kiro/steering/aws-least-privilege.md`](.kiro/steering/aws-least-privilege.md) (Security Guardrails Rules 1–5)
 - [`.kiro/specs/iam-exorcism-engine/`](.kiro/specs/iam-exorcism-engine/) (Requirements & Verification)
+- [`.kiro/hooks/on-tf-change.json`](.kiro/hooks/on-tf-change.json) (Automated agent hook triggered on Terraform `.tf` file changes)
 
 ---
 
@@ -142,6 +144,7 @@ Act as the FrankenGuard Kiro Crew (Telemetry Auditor, IAM Graph Analyst, and AST
 │   ├── steering/aws-least-privilege.md   # Rules 1–5: Zero-wildcard & AST-only mutation guardrails
 │   ├── specs/iam-exorcism-engine/        # Formal Requirements (FR-01 to FR-05) and System Design
 │   ├── prompts/exorcise-iam.md           # Universal Kiro Crew orchestration workflow
+│   ├── hooks/on-tf-change.json           # Agent hook auto-triggering IAM audits on .tf saves
 │   └── settings/mcp.json                 # MCP tool definition (TCP 4444 + Docker fallback)
 ├── core-engine/
 │   ├── ast-patcher/patcher.ts            # Tree-sitter HCL2 AST surgery engine (C++ native parser)
@@ -171,6 +174,7 @@ Act as the FrankenGuard Kiro Crew (Telemetry Auditor, IAM Graph Analyst, and AST
 | **Steering Rule 4** | Condition Block Injection      | Enforces `ArnLike: aws:SourceArn` on all scoped policies                 |
 | **Steering Rule 5** | Quick-Trigger Alias            | Mapped to `/exorcise-iam` slash command & 1-click UI copy                |
 | **FR-01 – FR-05**   | Formal Specification           | Tested & validated across all 5 production attack scenarios              |
+| **Agent Hook**      | Continuous `.tf` Drift Guard   | `.kiro/hooks/on-tf-change.json` auto-triggers audit on Terraform save    |
 
 ---
 
